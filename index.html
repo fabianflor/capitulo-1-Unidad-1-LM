@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a la Lógica Matemática de F. Flor</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #6b8cae;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--primary);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .sidebar-menu li:hover {
+            background: rgba(255,255,255,0.1);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .sidebar-menu li.active {
+            background: rgba(255,255,255,0.2);
+            border-left: 4px solid var(--accent);
+            font-weight: 600;
+        }
+        
+        .sidebar-section {
+            margin-top: 30px;
+            padding: 0 20px;
+        }
+        
+        .sidebar-section h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .module {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .module.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .module-header {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .module-header h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        
+        .module-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .module-content h3 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .example {
+            background: #e9f5ff;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .example h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Visual Resources */
+        .visual-resource {
+            background: white;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .visual-resource h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* Quiz Section */
+        .quiz-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        .quiz-container h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .options {
+            margin-top: 15px;
+        }
+        
+        .option {
+            display: block;
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background: #e9f5ff;
+            border-color: var(--primary);
+        }
+        
+        .option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background: var(--secondary);
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        /* Badges */
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 3px solid #ddd;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .badge.locked {
+            filter: grayscale(100%);
+            opacity: 0.6;
+        }
+        
+        .badge.unlocked {
+            border-color: var(--success);
+            box-shadow: 0 0 15px rgba(40, 167, 69, 0.4);
+            transform: scale(1.05);
+        }
+        
+        .badge i {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .badge-name {
+            font-size: 0.8rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        /* Games Section */
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .game-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .game-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Glossary */
+        .glossary-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .glossary-term {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .glossary-term:hover {
+            background: #e9f5ff;
+            border-left-color: var(--primary);
+        }
+        
+        .glossary-term h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .glossary-definition {
+            display: none;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .glossary-term.active .glossary-definition {
+            display: block;
+        }
+        
+        /* Timeline */
+        .timeline-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(odd)::before {
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even)::before {
+            left: -10px;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Simulator */
+        .simulator-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        .simulator-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .simulator-input {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .simulator-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .simulator-btn:hover {
+            background: var(--secondary);
+        }
+        
+        .simulator-result {
+            padding: 20px;
+            background: #e9f5ff;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            margin-top: 20px;
+            min-height: 50px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 15px 0;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            
+            .timeline-container::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 60px);
+                left: 60px !important;
+            }
+            
+            .timeline-item::before {
+                left: -30px !important;
+                right: auto !important;
+            }
+        }
+        
+        /* Animations */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+        
+        /* Score Display */
+        .score-display {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Game Specific Styles */
+        .matching-game {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .matching-item {
+            width: 120px;
+            height: 60px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .matching-item:hover {
+            background: #e9f5ff;
+            border-color: var(--primary);
+        }
+        
+        .matching-item.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .drag-drop-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .drag-source, .drag-target {
+            min-height: 60px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .drag-source {
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            cursor: move;
+        }
+        
+        .drag-target {
+            background: #e9f5ff;
+            border: 2px dashed var(--primary);
+            min-height: 80px;
+        }
+        
+        .drag-target.highlight {
+            background: #d4edda;
+            border-color: var(--success);
+        }
+        
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success {
+            background: var(--success);
+        }
+        
+        .toast.error {
+            background: var(--danger);
+        }
+        
+        .toast.info {
+            background: var(--primary);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>Introducción a la Lógica Matemática de F. Flor</h1>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" data-module="home">Inicio</li>
+                <li data-module="enunciado">1.1 Enunciado</li>
+                <li data-module="proposicion">1.2 Proposición</li>
+                <li data-module="abiertos">1.3 Enunciados Abiertos</li>
+                <li data-module="simples-compuestas">1.4 Proposiciones Simples y Compuestas</li>
+                <li data-module="conectivos">1.5 Conectivos Lógicos</li>
+            </ul>
+            
+            <div class="sidebar-section">
+                <h3>Secciones Extra</h3>
+                <ul class="sidebar-menu">
+                    <li data-module="glosario">Glosario Dinámico</li>
+                    <li data-module="timeline">Línea de Tiempo</li>
+                    <li data-module="simulador">Simulador de Tablas</li>
+                    <li data-module="juegos">Juegos Interactivos</li>
+                    <li data-module="progreso">Progreso y Logros</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Home Module -->
+            <div class="module active" id="home">
+                <div class="module-header">
+                    <h2>Bienvenido al Mini Campus Virtual</h2>
+                    <p>Explora los fundamentos de la Lógica Matemática de forma interactiva y divertida. Este curso está diseñado para ayudarte a comprender los conceptos básicos a través de explicaciones claras, ejemplos prácticos, juegos y evaluaciones.</p>
+                </div>
+                
+                <div class="module-content">
+                    <h3>¿Qué aprenderás?</h3>
+                    <p>En este mini campus, cubriremos los siguientes temas esenciales:</p>
+                    <ul>
+                        <li>Enunciados y su clasificación</li>
+                        <li>Proposiciones y su valor de verdad</li>
+                        <li>Enunciados abiertos y variables</li>
+                        <li>Proposiciones simples y compuestas</li>
+                        <li>Conectivos lógicos y tablas de verdad</li>
+                    </ul>
+                    
+                    <div class="visual-resource">
+                        <h4>Ruta de Aprendizaje</h4>
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                            <div style="text-align: center; flex: 1; min-width: 120px;">
+                                <div style="width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold;">1</div>
+                                <p>Enunciado</p>
+                            </div>
+                            <div style="flex: 1; text-align: center; min-width: 120px;">
+                                <div style="width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold;">2</div>
+                                <p>Proposición</p>
+                            </div>
+                            <div style="flex: 1; text-align: center; min-width: 120px;">
+                                <div style="width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold;">3</div>
+                                <p>Enunciados Abiertos</p>
+                            </div>
+                            <div style="flex: 1; text-align: center; min-width: 120px;">
+                                <div style="width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold;">4</div>
+                                <p>Prop. Simples/Compuestas</p>
+                            </div>
+                            <div style="flex: 1; text-align: center; min-width: 120px;">
+                                <div style="width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold;">5</div>
+                                <p>Conectivos Lógicos</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Características del Campus</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 25px 0;">
+                        <div style="background: #e9f5ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary);">
+                            <h4><i class="fas fa-graduation-cap"></i> Aprendizaje Interactivo</h4>
+                            <p>Cada módulo incluye explicaciones, ejemplos y evaluaciones para reforzar tu aprendizaje.</p>
+                        </div>
+                        <div style="background: #e9f5ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary);">
+                            <h4><i class="fas fa-gamepad"></i> Gamificación</h4>
+                            <p>Desbloquea logros, acumula puntos y diviértete con nuestros juegos educativos.</p>
+                        </div>
+                        <div style="background: #e9f5ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary);">
+                            <h4><i class="fas fa-chart-line"></i> Seguimiento de Progreso</h4>
+                            <p>Monitorea tu avance con nuestra barra de progreso y sistema de puntuación.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="score-display">
+                        <h3>Tu Puntuación Actual</h3>
+                        <div class="score-value" id="current-score">0</div>
+                        <p>Puntos acumulados en todos los módulos</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enunciado Module -->
+            <div class="module" id="enunciado">
+                <div class="module-header">
+                    <h2>1.1 Enunciado</h2>
+                    <p>Comprendiendo los diferentes tipos de expresiones lingüísticas y su relación con la lógica matemática.</p>
+                </div>
+                
+                <div class="module-content">
+                    <h3>¿Qué es un Enunciado?</h3>
+                    <p>Se llama enunciado a toda frase u oración. Algunos enunciados son mandatos, interrogaciones o expresiones de emoción; otros, en cambio, son afirmaciones o negaciones que tienen la característica de ser verdaderas o falsas.</p>
+                    
+                    <div class="example">
+                        <h4>Ejemplos de Enunciados</h4>
+                        <ul>
+                            <li>¿Qué curso te has matriculado? (Interrogación)</li>
+                            <li>¡Vaya rápido! (Mandato)</li>
+                            <li>¡Viva el Perú! (Expresión de emoción)</li>
+                            <li>Prohibido hacer bulla (Mandato)</li>
+                            <li>Dos más tres es igual a cinco (Afirmación - puede ser V o F)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="visual-resource">
+                        <h4>Clasificación de Enunciados</h4>
+                        <table>
+                            <tr>
+                                <th>Tipo de Enunciado</th>
+                                <th>Características</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                            <tr>
+                                <td>Interrogativos</td>
+                                <td>Formulan preguntas</td>
+                                <td>¿Qué hora es?</td>
+                            </tr>
+                            <tr>
+                                <td>Imperativos</td>
+                                <td>Dan órdenes o instrucciones</td>
+                                <td>¡Cierre la puerta!</td>
+                            </tr>
+                            <tr>
+                                <td>Exclamativos</td>
+                                <td>Expresan emociones</td>
+                                <td>¡Qué hermoso día!</td>
+                            </tr>
+                            <tr>
+                                <td>Declarativos</td>
+                                <td>Afirman o niegan algo</td>
+                                <td>El sol sale por el este</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h3>Importancia en Lógica Matemática</h3>
+                    <p>En lógica matemática, nos interesan principalmente los enunciados declarativos, ya que son los únicos que pueden tener un valor de verdad (verdadero o falso). Los otros tipos de enunciados (interrogativos, imperativos, exclamativos) no son proposiciones en el sentido lógico porque no pueden ser evaluados como verdaderos o falsos.</p>
+                    
+                    <div class="example">
+                        <h4>Ejemplo Práctico</h4>
+                        <p>En un sistema de inteligencia artificial, es crucial distinguir entre diferentes tipos de enunciados. Por ejemplo, un asistente virtual debe reconocer que "¿Qué tiempo hace hoy?" es una pregunta que requiere una respuesta informativa, mientras que "¡Hace mucho calor!" es una expresión que puede requerir empatía o una solución práctica.</p>
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h3>Test de Autoevaluación: Enunciados</h3>
+                        <div class="question">
+                            <p><strong>Pregunta 1:</strong> ¿Cuál de los siguientes es un enunciado interrogativo?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">El cielo es azul.</div>
+                                <div class="option" data-correct="true">¿Cuál es tu nombre?</div>
+                                <div class="option" data-correct="false">¡Qué bonito!</div>
+                                <div class="option" data-correct="false">Prohibido fumar.</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 2:</strong> ¿Qué tipo de enunciado es "¡Apaga la luz!"?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Interrogativo</div>
+                                <div class="option" data-correct="true">Imperativo</div>
+                                <div class="option" data-correct="false">Exclamativo</div>
+                                <div class="option" data-correct="false">Declarativo</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 3:</strong> En lógica matemática, ¿qué tipo de enunciados son relevantes porque pueden ser verdaderos o falsos?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Interrogativos</div>
+                                <div class="option" data-correct="false">Imperativos</div>
+                                <div class="option" data-correct="false">Exclamativos</div>
+                                <div class="option" data-correct="true">Declarativos</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="submitQuiz('enunciado-quiz')">Enviar Respuestas</button>
+                        <div id="enunciado-quiz-score" class="score-display" style="display: none;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Proposición Module -->
+            <div class="module" id="proposicion">
+                <div class="module-header">
+                    <h2>1.2 Proposición</h2>
+                    <p>Entendiendo el concepto fundamental de la lógica matemática: las proposiciones y su valor de verdad.</p>
+                </div>
+                
+                <div class="module-content">
+                    <h3>¿Qué es una Proposición?</h3>
+                    <p>Llamamos proposición a todo enunciado que tiene la cualidad de ser verdadero (V) o de ser falso (F), pero nunca puede ser verdadero y falso a la vez. La proposición es un elemento fundamental de la lógica matemática.</p>
+                    
+                    <div class="example">
+                        <h4>Ejemplos de Proposiciones</h4>
+                        <ul>
+                            <li>p: "dos más tres es igual a cinco" → V</li>
+                            <li>q: "ocho es menor que tres" → F</li>
+                            <li>r: "cinco es diferente que cero" → V</li>
+                            <li>s: "cuatro multiplicado por tres es igual a doce" → V</li>
+                            <li>t: "5 > 8" → F</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Proposiciones en Matemáticas</h3>
+                    <p>En las matemáticas, las proposiciones fundamentales son:</p>
+                    <ul>
+                        <li><strong>Axiomas o postulados:</strong> proposiciones cuya validez se aceptan sin demostración.</li>
+                        <li><strong>Lemas:</strong> proposiciones previas a la demostración de algunos teoremas.</li>
+                        <li><strong>Teoremas:</strong> proposiciones que para ser válidas, necesitan de su demostración.</li>
+                        <li><strong>Corolarios:</strong> proposiciones que son consecuencias de algunos teoremas.</li>
+                    </ul>
+                    
+                    <div class="visual-resource">
+                        <h4>Jerarquía de Proposiciones Matemáticas</h4>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="display: inline-block; background: var(--primary); color: white; padding: 15px; border-radius: 8px; margin: 10px; min-width: 200px;">
+                                <h4 style="margin: 0;">Axiomas/Postulados</h4>
+                                <p style="margin: 10px 0 0; font-size: 0.9rem;">Aceptados sin demostración</p>
+                            </div>
+                            <br>
+                            <div style="display: inline-block; background: var(--secondary); color: white; padding: 15px; border-radius: 8px; margin: 10px; min-width: 200px;">
+                                <h4 style="margin: 0;">Lemas</h4>
+                                <p style="margin: 10px 0 0; font-size: 0.9rem;">Proposiciones auxiliares</p>
+                            </div>
+                            <br>
+                            <div style="display: inline-block; background: var(--accent); color: white; padding: 15px; border-radius: 8px; margin: 10px; min-width: 200px;">
+                                <h4 style="margin: 0;">Teoremas</h4>
+                                <p style="margin: 10px 0 0; font-size: 0.9rem;">Demostrados a partir de axiomas</p>
+                            </div>
+                            <br>
+                            <div style="display: inline-block; background: #6c757d; color: white; padding: 15px; border-radius: 8px; margin: 10px; min-width: 200px;">
+                                <h4 style="margin: 0;">Corolarios</h4>
+                                <p style="margin: 10px 0 0; font-size: 0.9rem;">Consecuencias de teoremas</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="example">
+                        <h4>Ejemplo Práctico</h4>
+                        <p>En programación, las proposiciones son fundamentales para las estructuras de control. Por ejemplo, en un código que verifica si un usuario puede acceder a un sistema: "La contraseña es correcta" es una proposición que puede ser verdadera o falsa, y determinará si se ejecuta el bloque de código que permite el acceso o el que lo deniega.</p>
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h3>Test de Autoevaluación: Proposiciones</h3>
+                        <div class="question">
+                            <p><strong>Pregunta 1:</strong> ¿Cuál de las siguientes afirmaciones define correctamente una proposición?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Cualquier frase u oración</div>
+                                <div class="option" data-correct="true">Un enunciado que puede ser verdadero o falso, pero no ambos a la vez</div>
+                                <div class="option" data-correct="false">Solo las afirmaciones matemáticas</div>
+                                <div class="option" data-correct="false">Las preguntas que requieren respuesta</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 2:</strong> ¿Cuál de los siguientes es un ejemplo de axioma en matemáticas?</p>
+                            <div class="options">
+                                <div class="option" data-correct="true">Por dos puntos distintos pasa una única recta</div>
+                                <div class="option" data-correct="false">El teorema de Pitágoras</div>
+                                <div class="option" data-correct="false">La suma de los ángulos internos de un triángulo es 180°</div>
+                                <div class="option" data-correct="false">Si a = b y b = c, entonces a = c</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 3:</strong> "La Tierra es plana" es una proposición porque:</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Es una afirmación popular</div>
+                                <div class="option" data-correct="true">Puede ser evaluada como falsa (aunque algunos la crean verdadera)</div>
+                                <div class="option" data-correct="false">Es una opinión</div>
+                                <div class="option" data-correct="false">Es una pregunta disfrazada</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 4:</strong> ¿Qué tipo de proposición matemática es una consecuencia directa de un teorema?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Axioma</div>
+                                <div class="option" data-correct="false">Lema</div>
+                                <div class="option" data-correct="false">Teorema</div>
+                                <div class="option" data-correct="true">Corolario</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="submitQuiz('proposicion-quiz')">Enviar Respuestas</button>
+                        <div id="proposicion-quiz-score" class="score-display" style="display: none;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enunciados Abiertos Module -->
+            <div class="module" id="abiertos">
+                <div class="module-header">
+                    <h2>1.3 Enunciados Abiertos</h2>
+                    <p>Explorando las expresiones que contienen variables y cómo se convierten en proposiciones.</p>
+                </div>
+                
+                <div class="module-content">
+                    <h3>¿Qué son los Enunciados Abiertos?</h3>
+                    <p>Son expresiones que contienen variables y que no tienen la propiedad de ser verdaderas o falsas hasta que las variables toman valores específicos. Solo cuando la variable toma un valor numérico, el enunciado se convierte en una proposición con valor de verdad definido.</p>
+                    
+                    <div class="example">
+                        <h4>Ejemplos de Enunciados Abiertos</h4>
+                        <ul>
+                            <li>P[x]: "x < 5" es un enunciado abierto porque no podemos afirmar que es V o F sin conocer el valor de x.
+                                <ul>
+                                    <li>P[3]: 3 < 5 → V</li>
+                                    <li>P[9]: 9 < 5 → F</li>
+                                </ul>
+                            </li>
+                            <li>A[x,y]: x² + y² = 25 también es un enunciado abierto.
+                                <ul>
+                                    <li>A[3,4]: 3² + 4² = 25 → 9 + 16 = 25 → V</li>
+                                    <li>A[1,2]: 1² + 2² = 25 → 1 + 4 = 25 → F</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Variables y sus Recorridos</h3>
+                    <p>Una variable es una cantidad susceptible de variar en cierto campo o recorrido. Las variables se representan por letras minúsculas: x, y, z, t, u, v.</p>
+                    
+                    <div class="visual-resource">
+                        <h4>Recorrido de Variables en Ejemplos</h4>
+                        <table>
+                            <tr>
+                                <th>Enunciado Abierto</th>
+                                <th>Variable</th>
+                                <th>Recorrido</th>
+                                <th>Ejemplo de Valoración</th>
+                            </tr>
+                            <tr>
+                                <td>P[x]: x < 5</td>
+                                <td>x</td>
+                                <td>Cualquier número real</td>
+                                <td>P[3] = V, P[7] = F</td>
+                            </tr>
+                            <tr>
+                                <td>A[x,y]: x² + y² = 25</td>
+                                <td>x, y</td>
+                                <td>-5 ≤ x ≤ 5, -5 ≤ y ≤ 5</td>
+                                <td>A[3,4] = V, A[5,5] = F</td>
+                            </tr>
+                            <tr>
+                                <td>B[x]: y = √(x-2)</td>
+                                <td>x</td>
+                                <td>x ≥ 2</td>
+                                <td>B[6] = √4 = 2 (V), B[1] no definido</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="example">
+                        <h4>Ejemplo Práctico</h4>
+                        <p>En bases de datos, las consultas con parámetros son enunciados abiertos. Por ejemplo, "SELECT * FROM clientes WHERE edad > x" es un enunciado abierto donde x es una variable. Solo cuando x toma un valor específico (por ejemplo, 25), la consulta se convierte en una proposición que devuelve resultados concretos.</p>
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h3>Test de Autoevaluación: Enunciados Abiertos</h3>
+                        <div class="question">
+                            <p><strong>Pregunta 1:</strong> ¿Qué hace que un enunciado abierto se convierta en una proposición?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Ser escrito en un libro de texto</div>
+                                <div class="option" data-correct="true">Asignar valores específicos a sus variables</div>
+                                <div class="option" data-correct="false">Ser muy largo y complejo</div>
+                                <div class="option" data-correct="false">Tener más de una variable</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 2:</strong> Para el enunciado abierto P[x]: "x es un número primo", ¿cuál de las siguientes valoraciones es correcta?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">P[4] = V</div>
+                                <div class="option" data-correct="true">P[7] = V</div>
+                                <div class="option" data-correct="false">P[1] = V</div>
+                                <div class="option" data-correct="false">P[0] = V</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 3:</strong> En el enunciado abierto A[x,y]: x + y = 10, si x=3, ¿qué valor debe tomar y para que A[3,y] sea verdadero?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">5</div>
+                                <div class="option" data-correct="true">7</div>
+                                <div class="option" data-correct="false">10</div>
+                                <div class="option" data-correct="false">3</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="submitQuiz('abiertos-quiz')">Enviar Respuestas</button>
+                        <div id="abiertos-quiz-score" class="score-display" style="display: none;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Proposiciones Simples y Compuestas Module -->
+            <div class="module" id="simples-compuestas">
+                <div class="module-header">
+                    <h2>1.4 Proposiciones Simples y Compuestas</h2>
+                    <p>Aprendiendo a distinguir entre proposiciones atómicas y moleculares, y cómo se combinan.</p>
+                </div>
+                
+                <div class="module-content">
+                    <h3>Proposiciones Simples (Atómicas)</h3>
+                    <p>Son los enunciados que tienen un solo sujeto y un solo predicado. No llevan ningún conectivo lógico.</p>
+                    
+                    <div class="example">
+                        <h4>Ejemplos de Proposiciones Simples</h4>
+                        <ul>
+                            <li>p₁: "9 es múltiplo de 3" → V</li>
+                            <li>p₂: "3 es mayor que 2" → V</li>
+                            <li>p₃: "2 × 5 = 12" → F</li>
+                            <li>p₄: "2 es mayor que 0" → V</li>
+                            <li>p₅: "3 es mayor que 8" → F</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Proposiciones Compuestas (Moleculares)</h3>
+                    <p>Son aquellas proposiciones que se obtienen de la combinación de dos o más proposiciones simples, enlazadas por conectivos lógicos.</p>
+                    
+                    <div class="visual-resource">
+                        <h4>Conectivos Lógicos y sus Representaciones</h4>
+                        <table>
+                            <tr>
+                                <th>Conectivo en Lenguaje Natural</th>
+                                <th>Símbolo Lógico</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                            <tr>
+                                <td>y</td>
+                                <td>∧</td>
+                                <td>"9 es mayor que 3 y 3 es mayor que 2" → p₁ ∧ p₂</td>
+                            </tr>
+                            <tr>
+                                <td>o</td>
+                                <td>∨</td>
+                                <td>"Llueve o hace sol" → p ∨ q</td>
+                            </tr>
+                            <tr>
+                                <td>si... entonces...</td>
+                                <td>→</td>
+                                <td>"Si estudias, entonces aprobarás" → p → q</td>
+                            </tr>
+                            <tr>
+                                <td>si y solo si</td>
+                                <td>↔</td>
+                                <td>"Aprobarás si y solo si estudias" → p ↔ q</td>
+                            </tr>
+                            <tr>
+                                <td>no</td>
+                                <td>¬ o ~</td>
+                                <td>"No es cierto que llueve" → ¬p</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="example">
+                        <h4>Ejemplos de Proposiciones Compuestas</h4>
+                        <ul>
+                            <li>A: "José llegó tarde, sin embargo dio examen" → p₃ ∧ p₄ (donde p₃: José llegó tarde, p₄: José dio examen)</li>
+                            <li>B: "Maradona jugó, aunque estuvo lesionado" → p₅ ∧ p₆ (donde p₅: Maradona jugó, p₆: Maradona estuvo lesionado)</li>
+                            <li>C: "Si 9 es múltiplo de 3 y 12 es múltiplo de 3, entonces 9+12 es múltiplo de 3" → (p₇ ∧ p₈) → p₉</li>
+                            <li>D: "No es el caso que Pedro baile y no cante" → ¬(p ∧ ¬q) (donde p: Pedro baila, q: Pedro canta)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example">
+                        <h4>Ejemplo Práctico</h4>
+                        <p>En la programación de sistemas de seguridad, las proposiciones compuestas son esenciales. Por ejemplo: "El sistema se bloqueará si (el usuario ingresa la contraseña incorrecta tres veces) Y (no ha verificado su identidad con otro método)". Esta regla de seguridad es una proposición compuesta que combina condiciones simples con conectivos lógicos.</p>
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h3>Test de Autoevaluación: Proposiciones Simples y Compuestas</h3>
+                        <div class="question">
+                            <p><strong>Pregunta 1:</strong> ¿Cuál de las siguientes es una proposición simple?</p>
+                            <div class="options">
+                                <div class="option" data-correct="true">"El sol brilla intensamente"</div>
+                                <div class="option" data-correct="false">"El sol brilla y hace calor"</div>
+                                <div class="option" data-correct="false">"Si el sol brilla, entonces hace calor"</div>
+                                <div class="option" data-correct="false">"El sol no brilla"</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 2:</strong> En la proposición compuesta "Estudiaré si y solo si tengo examen", ¿qué conectivo lógico se está utilizando?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Conjunción (∧)</div>
+                                <div class="option" data-correct="false">Disyunción (∨)</div>
+                                <div class="option" data-correct="false">Condicional (→)</div>
+                                <div class="option" data-correct="true">Bicondicional (↔)</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 3:</strong> ¿Cómo se representaría simbólicamente "No es cierto que llueve y hace frío"?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">p ∧ q</div>
+                                <div class="option" data-correct="false">¬p ∧ ¬q</div>
+                                <div class="option" data-correct="true">¬(p ∧ q)</div>
+                                <div class="option" data-correct="false">¬p ∨ ¬q</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 4:</strong> En la proposición "Aprobaré el curso si estudio y entrego todas las tareas", ¿cuál es la estructura lógica correcta?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">(p ∧ q) ∨ r</div>
+                                <div class="option" data-correct="true">(p ∧ q) → r</div>
+                                <div class="option" data-correct="false">p → (q ∧ r)</div>
+                                <div class="option" data-correct="false">p ∧ (q → r)</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="submitQuiz('simples-compuestas-quiz')">Enviar Respuestas</button>
+                        <div id="simples-compuestas-quiz-score" class="score-display" style="display: none;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/4</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Conectivos Lógicos Module -->
+            <div class="module" id="conectivos">
+                <div class="module-header">
+                    <h2>1.5 Conectivos Lógicos</h2>
+                    <p>Descubriendo los operadores que permiten construir proposiciones compuestas y sus tablas de verdad.</p>
+                </div>
+                
+                <div class="module-content">
+                    <h3>Los Conectivos Lógicos</h3>
+                    <p>Los conectivos lógicos son símbolos que enlazan proposiciones atómicas, sin formar parte de ellas. Dichos símbolos también toman el nombre de operadores.</p>
+                    
+                    <div class="visual-resource">
+                        <h4>Conectivos Lógicos Principales</h4>
+                        <table>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Símbolo</th>
+                                <th>Descripción</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                            <tr>
+                                <td>Conjunción</td>
+                                <td>∧</td>
+                                <td>Y</td>
+                                <td>p ∧ q: "Hace sol y hace calor"</td>
+                            </tr>
+                            <tr>
+                                <td>Disyunción</td>
+                                <td>∨</td>
+                                <td>O (inclusivo)</td>
+                                <td>p ∨ q: "Llueve o hace viento"</td>
+                            </tr>
+                            <tr>
+                                <td>Condicional</td>
+                                <td>→</td>
+                                <td>Si... entonces...</td>
+                                <td>p → q: "Si estudias, entonces aprobarás"</td>
+                            </tr>
+                            <tr>
+                                <td>Bicondicional</td>
+                                <td>↔</td>
+                                <td>Si y solo si</td>
+                                <td>p ↔ q: "Aprobarás si y solo si estudias"</td>
+                            </tr>
+                            <tr>
+                                <td>Negación</td>
+                                <td>¬ o ~</td>
+                                <td>No</td>
+                                <td>¬p: "No hace sol"</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <h3>Tablas de Verdad</h3>
+                    <p>La verdad o falsedad de una proposición se denomina su validez (o su valor de verdad). La validez de las proposiciones compuestas depende de la verdad de cada una de las proposiciones componentes y se determina mediante tablas de verdad.</p>
+                    
+                    <div class="visual-resource">
+                        <h4>Tabla de Verdad: Conjunción (p ∧ q)</h4>
+                        <table>
+                            <tr>
+                                <th>p</th>
+                                <th>q</th>
+                                <th>p ∧ q</th>
+                            </tr>
+                            <tr>
+                                <td>V</td>
+                                <td>V</td>
+                                <td>V</td>
+                            </tr>
+                            <tr>
+                                <td>V</td>
+                                <td>F</td>
+                                <td>F</td>
+                            </tr>
+                            <tr>
+                                <td>F</td>
+                                <td>V</td>
+                                <td>F</td>
+                            </tr>
+                            <tr>
+                                <td>F</td>
+                                <td>F</td>
+                                <td>F</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="visual-resource">
+                        <h4>Tabla de Verdad: Disyunción (p ∨ q)</h4>
+                        <table>
+                            <tr>
+                                <th>p</th>
+                                <th>q</th>
+                                <th>p ∨ q</th>
+                            </tr>
+                            <tr>
+                                <td>V</td>
+                                <td>V</td>
+                                <td>V</td>
+                            </tr>
+                            <tr>
+                                <td>V</td>
+                                <td>F</td>
+                                <td>V</td>
+                            </tr>
+                            <tr>
+                                <td>F</td>
+                                <td>V</td>
+                                <td>V</td>
+                            </tr>
+                            <tr>
+                                <td>F</td>
+                                <td>F</td>
+                                <td>F</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="visual-resource">
+                        <h4>Tabla de Verdad: Condicional (p → q)</h4>
+                        <table>
+                            <tr>
+                                <th>p</th>
+                                <th>q</th>
+                                <th>p → q</th>
+                            </tr>
+                            <tr>
+                                <td>V</td>
+                                <td>V</td>
+                                <td>V</td>
+                            </tr>
+                            <tr>
+                                <td>V</td>
+                                <td>F</td>
+                                <td>F</td>
+                            </tr>
+                            <tr>
+                                <td>F</td>
+                                <td>V</td>
+                                <td>V</td>
+                            </tr>
+                            <tr>
+                                <td>F</td>
+                                <td>F</td>
+                                <td>V</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div class="example">
+                        <h4>Ejemplo Práctico</h4>
+                        <p>En circuitos eléctricos, los conectivos lógicos tienen aplicaciones directas. Un circuito en serie representa una conjunción (AND): la corriente fluye solo si todos los interruptores están cerrados (verdaderos). Un circuito en paralelo representa una disyunción (OR): la corriente fluye si al menos uno de los interruptores está cerrado (verdadero).</p>
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h3>Test de Autoevaluación: Conectivos Lógicos</h3>
+                        <div class="question">
+                            <p><strong>Pregunta 1:</strong> Según la tabla de verdad de la conjunción (p ∧ q), ¿cuándo es verdadera la proposición compuesta?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Cuando al menos una proposición es verdadera</div>
+                                <div class="option" data-correct="true">Solo cuando ambas proposiciones son verdaderas</div>
+                                <div class="option" data-correct="false">Cuando ambas proposiciones son falsas</div>
+                                <div class="option" data-correct="false">Cuando una es verdadera y la otra falsa</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 2:</strong> En la tabla de verdad del condicional (p → q), ¿en qué caso es falso?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Cuando p es verdadero y q es verdadero</div>
+                                <div class="option" data-correct="true">Cuando p es verdadero y q es falso</div>
+                                <div class="option" data-correct="false">Cuando p es falso y q es verdadero</div>
+                                <div class="option" data-correct="false">Cuando p es falso y q es falso</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 3:</strong> Si p es falsa y q es verdadera, ¿cuál es el valor de verdad de p ∨ q?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Falso</div>
+                                <div class="option" data-correct="true">Verdadero</div>
+                                <div class="option" data-correct="false">No se puede determinar</div>
+                                <div class="option" data-correct="false">Depende del contexto</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 4:</strong> ¿Qué conectivo lógico representa la frase "No es el caso que..."?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Conjunción (∧)</div>
+                                <div class="option" data-correct="false">Disyunción (∨)</div>
+                                <div class="option" data-correct="false">Condicional (→)</div>
+                                <div class="option" data-correct="true">Negación (¬)</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <div class="question">
+                            <p><strong>Pregunta 5:</strong> Si p es "Hace sol" y q es "Voy a la playa", ¿qué significa p → q?</p>
+                            <div class="options">
+                                <div class="option" data-correct="false">Hace sol y voy a la playa</div>
+                                <div class="option" data-correct="true">Si hace sol, entonces voy a la playa</div>
+                                <div class="option" data-correct="false">Hace sol o voy a la playa</div>
+                                <div class="option" data-correct="false">Voy a la playa si y solo si hace sol</div>
+                            </div>
+                            <div class="feedback"></div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="submitQuiz('conectivos-quiz')">Enviar Respuestas</button>
+                        <div id="conectivos-quiz-score" class="score-display" style="display: none;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Glosario Module -->
+            <div class="module" id="glosario">
+                <div class="module-header">
+                    <h2>Glosario Dinámico</h2>
+                    <p>Consulta las definiciones de los términos clave de la lógica matemática. Haz clic en cualquier término para ver su definición completa.</p>
+                </div>
+                
+                <div class="module-content">
+                    <div class="glossary-container">
+                        <div class="glossary-grid">
+                            <div class="glossary-term">
+                                <h4>Enunciado</h4>
+                                <div class="glossary-definition">
+                                    <p>Se llama enunciado a toda frase u oración. Puede ser una interrogación, un mandato, una expresión de emoción o una afirmación/negación que puede ser verdadera o falsa.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Proposición</h4>
+                                <div class="glossary-definition">
+                                    <p>Es un enunciado que tiene la cualidad de ser verdadero (V) o falso (F), pero nunca ambos a la vez. Es el elemento fundamental de la lógica matemática.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Enunciado Abierto</h4>
+                                <div class="glossary-definition">
+                                    <p>Expresión que contiene variables y que no tiene la propiedad de ser verdadera o falsa hasta que las variables toman valores específicos.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Proposición Simple</h4>
+                                <div class="glossary-definition">
+                                    <p>También llamada atómica o elemental. Es un enunciado con un solo sujeto y un solo predicado, sin conectivos lógicos.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Proposición Compuesta</h4>
+                                <div class="glossary-definition">
+                                    <p>También llamada molecular o coligativa. Se obtiene de la combinación de dos o más proposiciones simples, enlazadas por conectivos lógicos.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Conectivos Lógicos</h4>
+                                <div class="glossary-definition">
+                                    <p>Símbolos que enlazan proposiciones atómicas: conjunción (∧), disyunción (∨), condicional (→), bicondicional (↔) y negación (¬).</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Tabla de Verdad</h4>
+                                <div class="glossary-definition">
+                                    <p>Representación que muestra el valor de verdad de una proposición compuesta para todas las combinaciones posibles de valores de verdad de sus componentes.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Axioma</h4>
+                                <div class="glossary-definition">
+                                    <p>Proposición cuya validez se acepta sin demostración. Sirve como base para demostrar otros teoremas.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Teorema</h4>
+                                <div class="glossary-definition">
+                                    <p>Proposición que para ser válida necesita de su demostración, utilizando axiomas y otras proposiciones ya demostradas.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="glossary-term">
+                                <h4>Variable</h4>
+                                <div class="glossary-definition">
+                                    <p>Cantidad susceptible de variar en cierto campo o recorrido. Se representa por letras minúsculas como x, y, z.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Module -->
+            <div class="module" id="timeline">
+                <div class="module-header">
+                    <h2>Línea de Tiempo: Evolución de la Lógica Matemática</h2>
+                    <p>Descubre cómo ha evolucionado la lógica matemática a lo largo de la historia, desde sus orígenes hasta la actualidad.</p>
+                </div>
+                
+                <div class="module-content">
+                    <div class="timeline-container">
+                        <div class="timeline-item">
+                            <div class="timeline-year">Siglo IV a.C.</div>
+                            <h3>Aristóteles y la Lógica Clásica</h3>
+                            <p>El filósofo griego Aristóteles estableció los fundamentos de la lógica formal con sus trabajos sobre silogismos y el principio de no contradicción.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">Siglo XVII</div>
+                            <h3>Leibniz y el Cálculo Lógico</h3>
+                            <p>Gottfried Wilhelm Leibniz soñó con un "cálculo ratiocinator" que permitiera resolver disputas mediante cálculos, anticipando la lógica simbólica moderna.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">Siglo XIX</div>
+                            <h3>Boole y el Álgebra de la Lógica</h3>
+                            <p>George Boole desarrolló el álgebra booleana, que utiliza símbolos algebraicos para representar operaciones lógicas, sentando las bases de la lógica matemática moderna.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">1879</div>
+                            <h3>Frege y la Conceptografía</h3>
+                            <p>Gottlob Frege publicó "Begriffsschrift" (Conceptografía), introduciendo un sistema formal de lógica de predicados que revolucionó la lógica matemática.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">1910-1913</div>
+                            <h3>Russell y Whitehead: Principia Mathematica</h3>
+                            <p>Bertrand Russell y Alfred North Whitehead publicaron "Principia Mathematica", intentando derivar todas las matemáticas de la lógica.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">1931</div>
+                            <h3>Gödel y los Teoremas de Incompletitud</h3>
+                            <p>Kurt Gödel demostró que en cualquier sistema formal suficientemente potente, existen proposiciones verdaderas que no pueden ser demostradas dentro del sistema.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">Siglo XX</div>
+                            <h3>Lógica Computacional</h3>
+                            <p>La lógica matemática se convirtió en la base teórica de la informática, con aplicaciones en inteligencia artificial, verificación de programas y bases de datos.</p>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">Actualidad</div>
+                            <h3>Lógica en la Era Digital</h3>
+                            <p>La lógica matemática sigue evolucionando con aplicaciones en machine learning, blockchain, sistemas expertos y verificación formal de software y hardware.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Simulador Module -->
+            <div class="module" id="simulador">
+                <div class="module-header">
+                    <h2>Simulador de Tablas de Verdad</h2>
+                    <p>Experimenta con diferentes combinaciones de proposiciones y conectivos lógicos para ver cómo se construyen las tablas de verdad.</p>
+                </div>
+                
+                <div class="module-content">
+                    <div class="simulator-container">
+                        <h3>Simulador de Conjunción (p ∧ q)</h3>
+                        <div class="simulator-controls">
+                            <select id="p-value" class="simulator-input">
+                                <option value="V">p: Verdadero</option>
+                                <option value="F">p: Falso</option>
+                            </select>
+                            <select id="q-value" class="simulator-input">
+                                <option value="V">q: Verdadero</option>
+                                <option value="F">q: Falso</option>
+                            </select>
+                            <button class="simulator-btn" onclick="calculateConjunction()">Calcular p ∧ q</button>
+                        </div>
+                        <div class="simulator-result" id="conjunction-result">
+                            Selecciona los valores de p y q, luego haz clic en "Calcular p ∧ q"
+                        </div>
+                        
+                        <h3 style="margin-top: 40px;">Simulador de Disyunción (p ∨ q)</h3>
+                        <div class="simulator-controls">
+                            <select id="p-value2" class="simulator-input">
+                                <option value="V">p: Verdadero</option>
+                                <option value="F">p: Falso</option>
+                            </select>
+                            <select id="q-value2" class="simulator-input">
+                                <option value="V">q: Verdadero</option>
+                                <option value="F">q: Falso</option>
+                            </select>
+                            <button class="simulator-btn" onclick="calculateDisjunction()">Calcular p ∨ q</button>
+                        </div>
+                        <div class="simulator-result" id="disjunction-result">
+                            Selecciona los valores de p y q, luego haz clic en "Calcular p ∨ q"
+                        </div>
+                        
+                        <h3 style="margin-top: 40px;">Simulador de Condicional (p → q)</h3>
+                        <div class="simulator-controls">
+                            <select id="p-value3" class="simulator-input">
+                                <option value="V">p: Verdadero</option>
+                                <option value="F">p: Falso</option>
+                            </select>
+                            <select id="q-value3" class="simulator-input">
+                                <option value="V">q: Verdadero</option>
+                                <option value="F">q: Falso</option>
+                            </select>
+                            <button class="simulator-btn" onclick="calculateConditional()">Calcular p → q</button>
+                        </div>
+                        <div class="simulator-result" id="conditional-result">
+                            Selecciona los valores de p y q, luego haz clic en "Calcular p → q"
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Juegos Module -->
+            <div class="module" id="juegos">
+                <div class="module-header">
+                    <h2>Juegos Interactivos</h2>
+                    <p>Diviértete mientras aprendes con nuestros juegos educativos sobre lógica matemática.</p>
+                </div>
+                
+                <div class="module-content">
+                    <div class="games-container">
+                        <div class="game-card" onclick="showMatchingGame()">
+                            <i class="fas fa-random"></i>
+                            <h3>Emparejar Conceptos</h3>
+                            <p>Relaciona cada término con su definición correcta.</p>
+                        </div>
+                        
+                        <div class="game-card" onclick="showDragDropGame()">
+                            <i class="fas fa-arrows-alt"></i>
+                            <h3>Arrastrar y Soltar</h3>
+                            <p>Clasifica los enunciados según su tipo.</p>
+                        </div>
+                        
+                        <div class="game-card" onclick="showFillBlanksGame()">
+                            <i class="fas fa-pen"></i>
+                            <h3>Completar Frases</h3>
+                            <p>Completa las oraciones con las palabras correctas.</p>
+                        </div>
+                        
+                        <div class="game-card" onclick="showTimedChallenge()">
+                            <i class="fas fa-clock"></i>
+                            <h3>Retos Cronometrados</h3>
+                            <p>Responde preguntas contra el reloj.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Matching Game -->
+                    <div id="matching-game" style="display: none;">
+                        <h3>Emparejar Conceptos</h3>
+                        <p>Relaciona cada término con su definición correcta haciendo clic en los pares.</p>
+                        <div class="matching-game" id="matching-container">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                        <button class="submit-btn" onclick="checkMatchingGame()" style="margin-top: 20px;">Verificar Respuestas</button>
+                        <div id="matching-score" class="score-display" style="display: none; margin-top: 20px;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/5</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Drag and Drop Game -->
+                    <div id="drag-drop-game" style="display: none; margin-top: 30px;">
+                        <h3>Arrastrar y Soltar: Clasificación de Enunciados</h3>
+                        <p>Arrastra cada enunciado a la categoría correcta.</p>
+                        
+                        <div style="display: flex; gap: 30px; margin: 30px 0; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 300px;">
+                                <h4>Enunciados para clasificar:</h4>
+                                <div class="drag-drop-container">
+                                    <div class="drag-source" draggable="true" id="drag1">¿Qué hora es?</div>
+                                    <div class="drag-source" draggable="true" id="drag2">¡Cierra la puerta!</div>
+                                    <div class="drag-source" draggable="true" id="drag3">El sol sale por el este</div>
+                                    <div class="drag-source" draggable="true" id="drag4">¡Qué hermoso día!</div>
+                                    <div class="drag-source" draggable="true" id="drag5">Dos más dos es igual a cuatro</div>
+                                    <div class="drag-source" draggable="true" id="drag6">Prohibido fumar</div>
+                                    <div class="drag-source" draggable="true" id="drag7">París es la capital de Francia</div>
+                                    <div class="drag-source" draggable="true" id="drag8">¿Dónde vives?</div>
+                                </div>
+                            </div>
+                            
+                            <div style="flex: 1; min-width: 300px;">
+                                <h4>Categorías:</h4>
+                                <div class="drag-target" id="target1">
+                                    <h5>Interrogativos</h5>
+                                </div>
+                                <div class="drag-target" id="target2">
+                                    <h5>Imperativos</h5>
+                                </div>
+                                <div class="drag-target" id="target3">
+                                    <h5>Declarativos</h5>
+                                </div>
+                                <div class="drag-target" id="target4">
+                                    <h5>Exclamativos</h5>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="checkDragDropGame()" style="margin-top: 20px;">Verificar Clasificación</button>
+                        <div id="drag-drop-score" class="score-display" style="display: none; margin-top: 20px;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/8</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Fill Blanks Game -->
+                    <div id="fill-blanks-game" style="display: none; margin-top: 30px;">
+                        <h3>Completar Frases</h3>
+                        <p>Completa las oraciones con las palabras correctas de la lista.</p>
+                        
+                        <div style="margin: 30px 0;">
+                            <div class="question" style="margin-bottom: 25px;">
+                                <p><strong>1.</strong> Una ________ es un enunciado que puede ser verdadero o falso, pero no ambos a la vez.</p>
+                                <input type="text" id="blank1" class="simulator-input" placeholder="Escribe tu respuesta">
+                            </div>
+                            
+                            <div class="question" style="margin-bottom: 25px;">
+                                <p><strong>2.</strong> Los ________ lógicos son símbolos que enlazan proposiciones atómicas, como ∧, ∨, →, ↔, ¬.</p>
+                                <input type="text" id="blank2" class="simulator-input" placeholder="Escribe tu respuesta">
+                            </div>
+                            
+                            <div class="question" style="margin-bottom: 25px;">
+                                <p><strong>3.</strong> Un ________ ________ es una expresión que contiene variables y que no tiene valor de verdad hasta que se asignan valores a las variables.</p>
+                                <input type="text" id="blank3" class="simulator-input" placeholder="Escribe tu respuesta">
+                            </div>
+                            
+                            <div class="question" style="margin-bottom: 25px;">
+                                <p><strong>4.</strong> La ________ de verdad muestra el valor de verdad de una proposición compuesta para todas las combinaciones posibles de valores de verdad de sus componentes.</p>
+                                <input type="text" id="blank4" class="simulator-input" placeholder="Escribe tu respuesta">
+                            </div>
+                            
+                            <div class="question" style="margin-bottom: 25px;">
+                                <p><strong>5.</strong> Las proposiciones ________ se obtienen combinando dos o más proposiciones simples con conectivos lógicos.</p>
+                                <input type="text" id="blank5" class="simulator-input" placeholder="Escribe tu respuesta">
+                            </div>
+                        </div>
+                        
+                        <button class="submit-btn" onclick="checkFillBlanksGame()" style="margin-top: 20px;">Verificar Respuestas</button>
+                        <div id="fill-blanks-score" class="score-display" style="display: none; margin-top: 20px;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/5</div>
+                        </div>
+                        
+                        <div style="background: #fff3cd; padding: 20px; border-radius: 8px; margin-top: 30px; border-left: 4px solid #ffc107;">
+                            <h4><i class="fas fa-lightbulb"></i> Ayuda: Palabras disponibles</h4>
+                            <p>proposición, conectivos, enunciado abierto, tabla, compuestas</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Timed Challenge Game -->
+                    <div id="timed-challenge" style="display: none; margin-top: 30px;">
+                        <h3>Retos Cronometrados</h3>
+                        <p>Responde las preguntas antes de que se acabe el tiempo. Tienes 30 segundos por pregunta.</p>
+                        
+                        <div style="text-align: center; margin: 30px 0;">
+                            <div id="timer" style="font-size: 2rem; font-weight: bold; color: var(--primary); margin-bottom: 20px;">30</div>
+                            <div id="timed-question" style="font-size: 1.2rem; margin-bottom: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px;"></div>
+                            
+                            <div id="timed-options" style="display: flex; flex-direction: column; gap: 10px; max-width: 500px; margin: 0 auto;">
+                                <!-- Options will be populated by JavaScript -->
+                            </div>
+                            
+                            <button id="start-timed-challenge" class="submit-btn" style="margin-top: 20px;" onclick="startTimedChallenge()">Comenzar Reto</button>
+                        </div>
+                        
+                        <div id="timed-score" class="score-display" style="display: none; margin-top: 20px;">
+                            <h3>Tu Puntuación</h3>
+                            <div class="score-value">0/5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progreso Module -->
+            <div class="module" id="progreso">
+                <div class="module-header">
+                    <h2>Progreso y Logros</h2>
+                    <p>Monitorea tu avance en el curso y desbloquea logros a medida que completas los módulos.</p>
+                </div>
+                
+                <div class="module-content">
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <h3>Progreso General del Curso</h3>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p style="margin-top: 15px;">Has completado <span id="completed-modules">0</span> de 5 módulos principales.</p>
+                    </div>
+                    
+                    <h3>Logros Desbloqueables</h3>
+                    <div class="badges-container">
+                        <div class="badge" id="badge1">
+                            <i class="fas fa-seedling"></i>
+                            <div class="badge-name">Primeros Pasos</div>
+                            <div style="font-size: 0.7rem; text-align: center;">Completa el primer módulo</div>
+                        </div>
+                        
+                        <div class="badge" id="badge2">
+                            <i class="fas fa-brain"></i>
+                            <div class="badge-name">Pensador Lógico</div>
+                            <div style="font-size: 0.7rem; text-align: center;">Completa 3 módulos</div>
+                        </div>
+                        
+                        <div class="badge" id="badge3">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div class="badge-name">Maestro de la Lógica</div>
+                            <div style="font-size: 0.7rem; text-align: center;">Completa todos los módulos</div>
+                        </div>
+                        
+                        <div class="badge" id="badge4">
+                            <i class="fas fa-trophy"></i>
+                            <div class="badge-name">Perfecto</div>
+                            <div style="font-size: 0.7rem; text-align: center;">Obtén 100% en todos los tests</div>
+                        </div>
+                        
+                        <div class="badge" id="badge5">
+                            <i class="fas fa-gamepad"></i>
+                            <div class="badge-name">Jugador Estrella</div>
+                            <div style="font-size: 0.7rem; text-align: center;">Completa todos los juegos</div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 40px;">Puntuación Acumulada</h3>
+                    <div class="score-display">
+                        <h3>Tu Puntuación Total</h3>
+                        <div class="score-value" id="total-score">0</div>
+                        <p>Puntos obtenidos en todos los módulos y juegos</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 40px;">Detalle de Puntuación por Módulo</h3>
+                    <div style="margin: 30px 0;">
+                        <table>
+                            <tr>
+                                <th>Módulo</th>
+                                <th>Puntuación Máxima</th>
+                                <th>Tu Puntuación</th>
+                                <th>Estado</th>
+                            </tr>
+                            <tr>
+                                <td>1.1 Enunciado</td>
+                                <td>3</td>
+                                <td id="score-enunciado">0</td>
+                                <td id="status-enunciado">No completado</td>
+                            </tr>
+                            <tr>
+                                <td>1.2 Proposición</td>
+                                <td>4</td>
+                                <td id="score-proposicion">0</td>
+                                <td id="status-proposicion">No completado</td>
+                            </tr>
+                            <tr>
+                                <td>1.3 Enunciados Abiertos</td>
+                                <td>3</td>
+                                <td id="score-abiertos">0</td>
+                                <td id="status-abiertos">No completado</td>
+                            </tr>
+                            <tr>
+                                <td>1.4 Prop. Simples y Compuestas</td>
+                                <td>4</td>
+                                <td id="score-simples-compuestas">0</td>
+                                <td id="status-simples-compuestas">No completado</td>
+                            </tr>
+                            <tr>
+                                <td>1.5 Conectivos Lógicos</td>
+                                <td>5</td>
+                                <td id="score-conectivos">0</td>
+                                <td id="status-conectivos">No completado</td>
+                            </tr>
+                            <tr>
+                                <td>Juegos</td>
+                                <td>15</td>
+                                <td id="score-juegos">0</td>
+                                <td id="status-juegos">No completado</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total</strong></td>
+                                <td><strong>34</strong></td>
+                                <td id="score-total"><strong>0</strong></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        // Global variables
+        let currentModule = 'home';
+        let scores = {
+            'enunciado': 0,
+            'proposicion': 0,
+            'abiertos': 0,
+            'simples-compuestas': 0,
+            'conectivos': 0,
+            'juegos': 0
+        };
+        let completedModules = 0;
+        let totalScore = 0;
+        let maxScores = {
+            'enunciado': 3,
+            'proposicion': 4,
+            'abiertos': 3,
+            'simples-compuestas': 4,
+            'conectivos': 5,
+            'juegos': 15
+        };
+        
+        // Navigation
+        document.querySelectorAll('.sidebar-menu li').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                document.querySelectorAll('.sidebar-menu li').forEach(i => i.classList.remove('active'));
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Hide all modules
+                document.querySelectorAll('.module').forEach(module => module.classList.remove('active'));
+                
+                // Show selected module
+                const module = this.getAttribute('data-module');
+                currentModule = module;
+                document.getElementById(module).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Glossary functionality
+        document.querySelectorAll('.glossary-term').forEach(term => {
+            term.addEventListener('click', function() {
+                // Close all other terms
+                document.querySelectorAll('.glossary-term').forEach(t => {
+                    if (t !== this) {
+                        t.classList.remove('active');
+                    }
+                });
+                // Toggle current term
+                this.classList.toggle('active');
+            });
+        });
+        
+        // Quiz functionality
+        function submitQuiz(quizId) {
+            let correctAnswers = 0;
+            const questions = document.querySelectorAll(`.quiz-container:nth-child(1) .question`);
+            const maxQuestions = questions.length;
+            
+            questions.forEach((question, index) => {
+                const selectedOption = question.querySelector('.option.selected');
+                const feedback = question.querySelector('.feedback');
+                
+                if (selectedOption) {
+                    const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+                    
+                    if (isCorrect) {
+                        correctAnswers++;
+                        feedback.textContent = '¡Correcto! Muy bien.';
+                        feedback.className = 'feedback correct';
+                    } else {
+                        feedback.textContent = 'Incorrecto. La respuesta correcta es la opción que indica...';
+                        feedback.className = 'feedback incorrect';
+                        
+                        // Find and highlight correct answer
+                        const correctOption = question.querySelector('.option[data-correct="true"]');
+                        if (correctOption) {
+                            feedback.textContent = 'Incorrecto. La respuesta correcta es: ' + correctOption.textContent;
+                        }
+                    }
+                    feedback.style.display = 'block';
+                } else {
+                    feedback.textContent = 'No has seleccionado ninguna respuesta.';
+                    feedback.className = 'feedback incorrect';
+                    feedback.style.display = 'block';
+                }
+            });
+            
+            // Update score
+            const moduleId = quizId.split('-')[0];
+            scores[moduleId] = correctAnswers;
+            updateProgress();
+            
+            // Show score
+            const scoreDisplay = document.getElementById(quizId + '-score');
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.querySelector('.score-value').textContent = `${correctAnswers}/${maxQuestions}`;
+            
+            // Show toast notification
+            showToast(`Has obtenido ${correctAnswers} de ${maxQuestions} puntos en este test.`, 'success');
+        }
+        
+        // Option selection
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options in this question
+                const question = this.closest('.question');
+                question.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+                // Add selected class to clicked option
+                this.classList.add('selected');
+            });
+        });
+        
+        // Simulator functionality
+        function calculateConjunction() {
+            const p = document.getElementById('p-value').value;
+            const q = document.getElementById('q-value').value;
+            const resultElement = document.getElementById('conjunction-result');
+            
+            let result;
+            if (p === 'V' && q === 'V') {
+                result = 'V (Verdadero)';
+            } else {
+                result = 'F (Falso)';
+            }
+            
+            resultElement.innerHTML = `
+                <strong>Resultado:</strong> p ∧ q = ${result}<br>
+                <strong>Explicación:</strong> La conjunción (p ∧ q) es verdadera solo cuando ambas proposiciones p y q son verdaderas.
+                En este caso, p=${p} y q=${q}, por lo tanto p ∧ q = ${result}.
+            `;
+        }
+        
+        function calculateDisjunction() {
+            const p = document.getElementById('p-value2').value;
+            const q = document.getElementById('q-value2').value;
+            const resultElement = document.getElementById('disjunction-result');
+            
+            let result;
+            if (p === 'F' && q === 'F') {
+                result = 'F (Falso)';
+            } else {
+                result = 'V (Verdadero)';
+            }
+            
+            resultElement.innerHTML = `
+                <strong>Resultado:</strong> p ∨ q = ${result}<br>
+                <strong>Explicación:</strong> La disyunción (p ∨ q) es falsa solo cuando ambas proposiciones p y q son falsas.
+                En este caso, p=${p} y q=${q}, por lo tanto p ∨ q = ${result}.
+            `;
+        }
+        
+        function calculateConditional() {
+            const p = document.getElementById('p-value3').value;
+            const q = document.getElementById('q-value3').value;
+            const resultElement = document.getElementById('conditional-result');
+            
+            let result;
+            if (p === 'V' && q === 'F') {
+                result = 'F (Falso)';
+            } else {
+                result = 'V (Verdadero)';
+            }
+            
+            resultElement.innerHTML = `
+                <strong>Resultado:</strong> p → q = ${result}<br>
+                <strong>Explicación:</strong> El condicional (p → q) es falso solo cuando p es verdadero y q es falso.
+                En este caso, p=${p} y q=${q}, por lo tanto p → q = ${result}.
+            `;
+        }
+        
+        // Games functionality
+        function showMatchingGame() {
+            // Hide all games
+            document.getElementById('drag-drop-game').style.display = 'none';
+            document.getElementById('fill-blanks-game').style.display = 'none';
+            document.getElementById('timed-challenge').style.display = 'none';
+            
+            // Show matching game
+            document.getElementById('matching-game').style.display = 'block';
+            
+            // Create matching pairs
+            const pairs = [
+                { term: "Proposición", definition: "Enunciado que puede ser verdadero o falso, pero no ambos" },
+                { term: "Enunciado abierto", definition: "Expresión con variables que no tiene valor de verdad hasta asignar valores" },
+                { term: "Conjunción", definition: "Conectivo lógico que representa 'y' (∧)" },
+                { term: "Disyunción", definition: "Conectivo lógico que representa 'o' (∨)" },
+                { term: "Condicional", definition: "Conectivo lógico que representa 'si... entonces...' (→)" }
+            ];
+            
+            const container = document.getElementById('matching-container');
+            container.innerHTML = '';
+            
+            // Add terms
+            pairs.forEach((pair, index) => {
+                const termDiv = document.createElement('div');
+                termDiv.className = 'matching-item';
+                termDiv.textContent = pair.term;
+                termDiv.dataset.pair = index;
+                container.appendChild(termDiv);
+            });
+            
+            // Add definitions
+            // Shuffle definitions
+            const shuffledDefinitions = [...pairs].sort(() => Math.random() - 0.5);
+            shuffledDefinitions.forEach((pair, index) => {
+                const defDiv = document.createElement('div');
+                defDiv.className = 'matching-item';
+                defDiv.textContent = pair.definition;
+                defDiv.dataset.pair = pairs.findIndex(p => p.definition === pair.definition);
+                container.appendChild(defDiv);
+            });
+            
+            // Add click event to items
+            let selectedItems = [];
+            document.querySelectorAll('.matching-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    if (selectedItems.length < 2) {
+                        this.classList.add('selected');
+                        selectedItems.push(this);
+                        
+                        if (selectedItems.length === 2) {
+                            // Check if they match
+                            if (selectedItems[0].dataset.pair === selectedItems[1].dataset.pair) {
+                                // Match!
+                                selectedItems.forEach(item => {
+                                    item.style.backgroundColor = '#d4edda';
+                                    item.style.borderColor = '#28a745';
+                                    item.style.pointerEvents = 'none';
+                                });
+                                showToast('¡Correcto! Has encontrado una pareja.', 'success');
+                            } else {
+                                // No match
+                                setTimeout(() => {
+                                    selectedItems.forEach(item => {
+                                        item.classList.remove('selected');
+                                    });
+                                    selectedItems = [];
+                                }, 1000);
+                                showToast('Intenta de nuevo.', 'error');
+                            }
+                        }
+                    }
+                });
+            });
+        }
+        
+        function checkMatchingGame() {
+            const correctPairs = document.querySelectorAll('.matching-item[style*="pointer-events: none"]').length / 2;
+            const totalPairs = 5;
+            const score = correctPairs;
+            
+            scores.juegos += score;
+            updateProgress();
+            
+            const scoreDisplay = document.getElementById('matching-score');
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.querySelector('.score-value').textContent = `${score}/${totalPairs}`;
+            
+            showToast(`Has emparejado ${score} de ${totalPairs} parejas correctamente.`, 'success');
+        }
+        
+        // Drag and Drop Game
+        function showDragDropGame() {
+            // Hide all games
+            document.getElementById('matching-game').style.display = 'none';
+            document.getElementById('fill-blanks-game').style.display = 'none';
+            document.getElementById('timed-challenge').style.display = 'none';
+            
+            // Show drag and drop game
+            document.getElementById('drag-drop-game').style.display = 'block';
+            
+            // Reset game state
+            document.querySelectorAll('.drag-source').forEach(item => {
+                item.style.display = 'block';
+                item.style.opacity = '1';
+            });
+            
+            document.querySelectorAll('.drag-target').forEach(target => {
+                target.innerHTML = `<h5>${target.querySelector('h5').textContent}</h5>`;
+            });
+        }
+        
+        // Set up drag and drop functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dragSources = document.querySelectorAll('.drag-source');
+            const dragTargets = document.querySelectorAll('.drag-target');
+            
+            dragSources.forEach(source => {
+                source.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.id);
+                    this.style.opacity = '0.5';
+                });
+                
+                source.addEventListener('dragend', function() {
+                    this.style.opacity = '1';
+                });
+            });
+            
+            dragTargets.forEach(target => {
+                target.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('highlight');
+                });
+                
+                target.addEventListener('dragleave', function() {
+                    this.classList.remove('highlight');
+                });
+                
+                target.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('highlight');
+                    
+                    const id = e.dataTransfer.getData('text/plain');
+                    const draggableElement = document.getElementById(id);
+                    
+                    // Create a copy of the element
+                    const newElement = document.createElement('div');
+                    newElement.textContent = draggableElement.textContent;
+                    newElement.style.backgroundColor = '#d4edda';
+                    newElement.style.padding = '5px';
+                    newElement.style.margin = '5px 0';
+                    newElement.style.borderRadius = '5px';
+                    newElement.style.border = '1px solid #28a745';
+                    
+                    // Add to target
+                    this.appendChild(newElement);
+                    
+                    // Hide original element
+                    draggableElement.style.display = 'none';
+                    
+                    showToast('Elemento colocado correctamente.', 'success');
+                });
+            });
+        });
+        
+        function checkDragDropGame() {
+            let correct = 0;
+            const total = 8;
+            
+            // Check Interrogativos (target1)
+            const interrogativos = document.getElementById('target1').textContent;
+            if (interrogativos.includes('¿Qué hora es?') && interrogativos.includes('¿Dónde vives?')) {
+                correct += 2;
+            } else if (interrogativos.includes('¿Qué hora es?') || interrogativos.includes('¿Dónde vives?')) {
+                correct += 1;
+            }
+            
+            // Check Imperativos (target2)
+            const imperativos = document.getElementById('target2').textContent;
+            if (imperativos.includes('¡Cierra la puerta!') && imperativos.includes('Prohibido fumar')) {
+                correct += 2;
+            } else if (imperativos.includes('¡Cierra la puerta!') || imperativos.includes('Prohibido fumar')) {
+                correct += 1;
+            }
+            
+            // Check Declarativos (target3)
+            const declarativos = document.getElementById('target3').textContent;
+            if (declarativos.includes('El sol sale por el este') && 
+                declarativos.includes('Dos más dos es igual a cuatro') && 
+                declarativos.includes('París es la capital de Francia')) {
+                correct += 3;
+            } else if (declarativos.includes('El sol sale por el este') || 
+                       declarativos.includes('Dos más dos es igual a cuatro') || 
+                       declarativos.includes('París es la capital de Francia')) {
+                // Count how many are correct
+                let count = 0;
+                if (declarativos.includes('El sol sale por el este')) count++;
+                if (declarativos.includes('Dos más dos es igual a cuatro')) count++;
+                if (declarativos.includes('París es la capital de Francia')) count++;
+                correct += count;
+            }
+            
+            // Check Exclamativos (target4)
+            const exclamativos = document.getElementById('target4').textContent;
+            if (exclamativos.includes('¡Qué hermoso día!')) {
+                correct += 1;
+            }
+            
+            scores.juegos += correct;
+            updateProgress();
+            
+            const scoreDisplay = document.getElementById('drag-drop-score');
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.querySelector('.score-value').textContent = `${correct}/${total}`;
+            
+            showToast(`Has clasificado correctamente ${correct} de ${total} enunciados.`, 'success');
+        }
+        
+        // Fill Blanks Game
+        function showFillBlanksGame() {
+            // Hide all games
+            document.getElementById('matching-game').style.display = 'none';
+            document.getElementById('drag-drop-game').style.display = 'none';
+            document.getElementById('timed-challenge').style.display = 'none';
+            
+            // Show fill blanks game
+            document.getElementById('fill-blanks-game').style.display = 'block';
+        }
+        
+        function checkFillBlanksGame() {
+            let correct = 0;
+            const total = 5;
+            
+            // Get answers
+            const answers = [
+                document.getElementById('blank1').value.toLowerCase().trim(),
+                document.getElementById('blank2').value.toLowerCase().trim(),
+                document.getElementById('blank3').value.toLowerCase().trim(),
+                document.getElementById('blank4').value.toLowerCase().trim(),
+                document.getElementById('blank5').value.toLowerCase().trim()
+            ];
+            
+            // Correct answers
+            const correctAnswers = [
+                'proposición',
+                'conectivos',
+                'enunciado abierto',
+                'tabla',
+                'compuestas'
+            ];
+            
+            // Check each answer
+            for (let i = 0; i < total; i++) {
+                if (answers[i] === correctAnswers[i]) {
+                    correct++;
+                    document.getElementById(`blank${i+1}`).style.borderColor = '#28a745';
+                } else {
+                    document.getElementById(`blank${i+1}`).style.borderColor = '#dc3545';
+                }
+            }
+            
+            scores.juegos += correct;
+            updateProgress();
+            
+            const scoreDisplay = document.getElementById('fill-blanks-score');
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.querySelector('.score-value').textContent = `${correct}/${total}`;
+            
+            showToast(`Has completado correctamente ${correct} de ${total} frases.`, 'success');
+        }
+        
+        // Timed Challenge Game
+        let timer;
+        let timeLeft = 30;
+        let currentQuestionIndex = 0;
+        const timedQuestions = [
+            {
+                question: "¿Qué es una proposición?",
+                options: [
+                    "Cualquier frase u oración",
+                    "Un enunciado que puede ser verdadero o falso, pero no ambos",
+                    "Solo las afirmaciones matemáticas",
+                    "Las preguntas que requieren respuesta"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es el símbolo de la conjunción?",
+                options: [
+                    "∨",
+                    "→",
+                    "∧",
+                    "↔"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué tipo de enunciado es '¡Apaga la luz!'?",
+                options: [
+                    "Interrogativo",
+                    "Imperativo",
+                    "Exclamativo",
+                    "Declarativo"
+                ],
+                correct: 1
+            },
+            {
+                question: "En lógica matemática, ¿qué tipo de enunciados son relevantes porque pueden ser verdaderos o falsos?",
+                options: [
+                    "Interrogativos",
+                    "Imperativos",
+                    "Exclamativos",
+                    "Declarativos"
+                ],
+                correct: 3
+            },
+            {
+                question: "¿Qué hace que un enunciado abierto se convierta en una proposición?",
+                options: [
+                    "Ser escrito en un libro de texto",
+                    "Asignar valores específicos a sus variables",
+                    "Ser muy largo y complejo",
+                    "Tener más de una variable"
+                ],
+                correct: 1
+            }
+        ];
+        
+        function startTimedChallenge() {
+            currentQuestionIndex = 0;
+            document.getElementById('start-timed-challenge').style.display = 'none';
+            showNextTimedQuestion();
+        }
+        
+        function showNextTimedQuestion() {
+            if (currentQuestionIndex >= timedQuestions.length) {
+                endTimedChallenge();
+                return;
+            }
+            
+            // Reset timer
+            timeLeft = 30;
+            document.getElementById('timer').textContent = timeLeft;
+            
+            // Show question
+            const currentQuestion = timedQuestions[currentQuestionIndex];
+            document.getElementById('timed-question').textContent = `${currentQuestionIndex + 1}. ${currentQuestion.question}`;
+            
+            // Show options
+            const optionsContainer = document.getElementById('timed-options');
+            optionsContainer.innerHTML = '';
+            
+            currentQuestion.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.dataset.index = index;
+                optionDiv.addEventListener('click', function() {
+                    checkTimedAnswer(index);
+                });
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Start timer
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    showToast('¡Tiempo agotado!', 'error');
+                    currentQuestionIndex++;
+                    showNextTimedQuestion();
+                }
+            }, 1000);
+        }
+        
+        function checkTimedAnswer(selectedIndex) {
+            clearInterval(timer);
+            
+            const currentQuestion = timedQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('#timed-options .option');
+            
+            if (selectedIndex === currentQuestion.correct) {
+                options[selectedIndex].style.backgroundColor = '#d4edda';
+                options[selectedIndex].style.borderColor = '#28a745';
+                scores.juegos++;
+                showToast('¡Correcto!', 'success');
+            } else {
+                options[selectedIndex].style.backgroundColor = '#f8d7da';
+                options[selectedIndex].style.borderColor = '#dc3545';
+                options[currentQuestion.correct].style.backgroundColor = '#d4edda';
+                options[currentQuestion.correct].style.borderColor = '#28a745';
+                showToast('Incorrecto.', 'error');
+            }
+            
+            // Disable all options
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Move to next question after 2 seconds
+            setTimeout(() => {
+                currentQuestionIndex++;
+                showNextTimedQuestion();
+            }, 2000);
+        }
+        
+        function endTimedChallenge() {
+            updateProgress();
+            
+            const scoreDisplay = document.getElementById('timed-score');
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.querySelector('.score-value').textContent = `${scores.juegos - (scores.juegos - 5)} de 5`;
+            
+            document.getElementById('start-timed-challenge').style.display = 'block';
+            document.getElementById('start-timed-challenge').textContent = 'Reiniciar Reto';
+            
+            showToast(`Has completado el reto cronometrado con ${scores.juegos - (scores.juegos - 5)} de 5 puntos.`, 'success');
+        }
+        
+        // Progress and badges functionality
+        function updateProgress() {
+            // Calculate completed modules
+            completedModules = 0;
+            totalScore = 0;
+            
+            for (let key in scores) {
+                if (key !== 'juegos') {
+                    if (scores[key] > 0) {
+                        completedModules++;
+                        document.getElementById(`status-${key}`).textContent = 'Completado';
+                        document.getElementById(`status-${key}`).style.color = '#28a745';
+                    }
+                }
+                totalScore += scores[key];
+            }
+            
+            // Update progress bar
+            const progressPercent = Math.round((completedModules / 5) * 100);
+            document.getElementById('progress-percent').textContent = `${progressPercent}%`;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+            document.getElementById('completed-modules').textContent = completedModules;
+            
+            // Update total score
+            document.getElementById('current-score').textContent = totalScore;
+            document.getElementById('total-score').textContent = totalScore;
+            
+            // Update scores in table
+            for (let key in scores) {
+                if (document.getElementById(`score-${key}`)) {
+                    document.getElementById(`score-${key}`).textContent = scores[key];
+                }
+            }
+            document.getElementById('score-total').innerHTML = `<strong>${totalScore}</strong>`;
+            
+            // Update badges
+            updateBadges();
+        }
+        
+        function updateBadges() {
+            // Primeros Pasos
+            if (completedModules >= 1) {
+                document.getElementById('badge1').classList.add('unlocked');
+                document.getElementById('badge1').classList.remove('locked');
+            }
+            
+            // Pensador Lógico
+            if (completedModules >= 3) {
+                document.getElementById('badge2').classList.add('unlocked');
+                document.getElementById('badge2').classList.remove('locked');
+            }
+            
+            // Maestro de la Lógica
+            if (completedModules >= 5) {
+                document.getElementById('badge3').classList.add('unlocked');
+                document.getElementById('badge3').classList.remove('locked');
+            }
+            
+            // Perfecto
+            let perfectScore = true;
+            for (let key in scores) {
+                if (key !== 'juegos' && scores[key] < maxScores[key]) {
+                    perfectScore = false;
+                    break;
+                }
+            }
+            if (perfectScore && completedModules === 5) {
+                document.getElementById('badge4').classList.add('unlocked');
+                document.getElementById('badge4').classList.remove('locked');
+            }
+            
+            // Jugador Estrella
+            if (scores.juegos > 0) {
+                document.getElementById('badge5').classList.add('unlocked');
+                document.getElementById('badge5').classList.remove('locked');
+            }
+        }
+        
+        // Toast notifications
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize badges as locked
+            document.querySelectorAll('.badge').forEach(badge => {
+                badge.classList.add('locked');
+            });
+            
+            // Set up drag and drop (already done above)
+            
+            // Initialize progress
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
